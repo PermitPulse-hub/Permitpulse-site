@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PermitPulse – Austin Roofing Opportunities</title>
+  <meta name="description" content="PermitPulse helps Austin roofing companies find relevant local opportunities faster with a filtered feed of current permit and project signals." />
+  <style>
+    :root {
+      --bg: #050816;
+      --panel: #0b1020;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56,189,248,0.12);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --danger: #f97373;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      background: radial-gradient(circle at top, #0f172a 0, #020617 60%);
+      color: var(--text);
+    }
+    a { color: inherit; text-decoration: none; }
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .logo-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #38bdf8, #0ea5e9 45%, #0369a1 100%);
+      box-shadow: 0 0 20px rgba(56,189,248,0.6);
+    }
+    .tag {
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--muted);
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+      gap: 40px;
+      padding: 28px 0 32px;
+    }
+    @media (max-width: 840px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.85);
+      border: 1px solid rgba(148,163,184,0.4);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #4ade80;
+      box-shadow: 0 0 10px rgba(74,222,128,0.8);
+    }
+    h1 {
+      margin: 16px 0 8px;
+      font-size: clamp(30px, 4vw, 40px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+    h1 span.accent { color: var(--accent); }
+    .hero-sub {
+      margin: 8px 0 18px;
+      color: var(--muted);
+      max-width: 520px;
+      font-size: 15px;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .btn-primary {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      color: #0b1120;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(56,189,248,0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary span.arrow { font-size: 16px; }
+    .btn-ghost {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.5);
+      background: rgba(15,23,42,0.8);
+      color: var(--muted);
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .hero-footnote {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .pill {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.45);
+      color: var(--muted);
+      background: rgba(15,23,42,0.8);
+    }
+
+    .panel {
+      border-radius: 18px;
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.12), rgba(15,23,42,1));
+      border: 1px solid rgba(31,41,55,0.9);
+      padding: 16px 16px 18px;
+      box-shadow: 0 18px 45px rgba(15,23,42,0.9);
+      font-size: 13px;
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .panel-title { font-weight: 500; color: #e5e7eb; }
+    .badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56,189,248,0.45);
+    }
+    .digest-line {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .digest-item {
+      margin-bottom: 8px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(31,41,55,0.9);
+    }
+    .digest-item strong {
+      font-size: 12px;
+    }
+    .digest-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .section {
+      margin-top: 36px;
+      padding-top: 4px;
+      border-top: 1px solid rgba(31,41,55,0.9);
+    }
+    .section h2 {
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+    .section p {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 640px;
+    }
+    .cols-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+    @media (max-width: 840px) {
+      .cols-3 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: rgba(12,16,32,0.95);
+      border-radius: 14px;
+      padding: 14px 14px 16px;
+      border: 1px solid rgba(31,41,55,0.9);
+      font-size: 13px;
+    }
+    .card h3 {
+      font-size: 14px;
+      margin: 0 0 6px;
+    }
+    .card p { margin: 0; color: var(--muted); }
+
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(31,41,55,0.9);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="shell">
+      <header>
+        <div class="logo">
+          <div class="logo-mark"></div>
+          <div>PERMITPULSE</div>
+        </div>
+        <div class="tag">Austin • Roofing • Early access</div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              <span>New Austin roofing signals, not raw permit noise</span>
+            </div>
+            <h1>
+              Find new <span class="accent">Austin roofing opportunities</span><br />
+              without living in permit portals.
+            </h1>
+            <p class="hero-sub">
+              PermitPulse watches Austin permit data, filters for real roofing work,
+              and sends you a clean daily digest of high‑intent local opportunities
+              – so your team can move faster on the right roofs.
+            </p>
+
+            <div class="hero-cta-row">
+              <button class="btn-primary">
+                <span>Request early access</span>
+                <span class="arrow">→</span>
+              </button>
+              <button class="btn-ghost">
+                <span>View a sample daily digest</span>
+              </button>
+            </div>
+            <div class="hero-footnote">
+              Starting with **Austin roofing** first. Small beta group, simple pricing.
+            </div>
+
+            <div class="pill-row">
+              <div class="pill">Daily filtered Austin roofing feed</div>
+              <div class="pill">Addresses, summaries, and source links</div>
+              <div class="pill">Built for local roofing operators</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <div class="panel-title">Today’s Austin roofing snapshot</div>
+                  <div>Example of what PermitPulse surfaces for you.</div>
+                </div>
+                <div class="badge">High‑intent signals</div>
+              </div>
+              <div class="digest-line">Digest date: 2026‑03‑19 · 1 new roofing‑relevant opportunity</div>
+
+              <div class="digest-item">
+                <strong>4424 GAINES RANCH LOOP BLDG 5 — AUSTIN 78735</strong>
+                <div class="digest-meta">Project type: Roof replacement (TPO roof replacement)</div>
+                <div class="digest-meta">Why it matters: Clear reroof signal on a commercial building.</div>
+              </div>
+
+              <div class="digest-meta">This is the kind of record PermitPulse pulls out of the city data and puts in front of your sales team each morning.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>A simpler way to track Austin roofing work</h2>
+          <p>
+            Instead of digging through Austin’s permit portal, guessing which records are roofing‑relevant, and exporting messy CSVs, PermitPulse
+            turns that raw data into a cleaner daily feed designed for roofing crews and sales teams.
+          </p>
+          <div class="cols-3">
+            <div class="card">
+              <h3>1. We pull recent permit & project signals</h3>
+              <p>PermitPulse monitors current local records and house‑keeps the data so you don’t have to live in the portal.</p>
+            </div>
+            <div class="card">
+              <h3>2. We filter for roofing relevance</h3>
+              <p>We prioritize clear reroofs, replacements, and strong roofing‑related projects – and cut down the noise.</p>
+            </div>
+            <div class="card">
+              <h3>3. You get a daily digest you can act on</h3>
+              <p>A short, scannable list of opportunities (address, summary, why it matters, source link) you can plug into your outreach.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Built for Austin roofing operators first</h2>
+          <p>
+            PermitPulse is for owners, sales reps, and BD teams who want better local visibility without buying bloated lead platforms or spending hours
+            digging through raw public data.
+          </p>
+          <div class="cols-3">
+            <div class="card">
+              <h3>Local, not generic</h3>
+              <p>Focused on Austin roofing opportunities before anything else. One city, one trade, done well.</p>
+            </div>
+            <div class="card">
+              <h3>Useful before fancy</h3>
+              <p>Early version is simple on purpose: a clean daily feed that helps you move faster on the right jobs.</p>
+            </div>
+            <div class="card">
+              <h3>Beta‑friendly pricing</h3>
+              <p>Starting with a short free beta, then a simple founding plan around $29/month for early operators.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2>Want early access?</h2>
+          <p>
+            We’re starting with a small group of Austin roofing companies to tune the feed and make sure it actually helps drive pipeline. If you’d like to
+            see a real digest and be part of the early access group, drop your info and we’ll reach out.
+          </p>
+          <p style="margin-top: 10px; font-size: 13px; color: var(--muted);">
+            (Form coming soon – for now, reply to the email or message you got this link from and we’ll add you manually.)
+          </p>
+        </section>
+      </main>
+
+      <footer>
+        <div>© <span id="year"></span> PermitPulse. All rights reserved.</div>
+        <div>Austin, Texas · Roofing opportunities without the noise.</div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
